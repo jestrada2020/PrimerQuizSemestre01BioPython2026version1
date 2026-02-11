@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Programación Python - Funciones Matemáticas con π y e</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- MathJax para renderizar fórmulas LaTeX -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['pre', 'code', 'script', 'style', 'textarea']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body class="bg-gray-50">
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold text-center text-blue-700 border-b-2 border-blue-500 pb-4 mb-6">Quiz de Programación Python</h1>
+  <h2 class="text-xl font-semibold text-center text-blue-600 mb-8">Funciones Matemáticas con \(\pi\) y \(e\) (50 puntos - 30 preguntas)</h2>
+
+  <!-- Información del estudiante -->
+  <div class="bg-blue-50 p-5 rounded-lg shadow-sm mb-6">
+    <h3 class="text-lg font-semibold text-blue-800 mb-4">Información del Estudiante</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo:</label>
+        <input type="text" id="nombre" placeholder="Ingrese su nombre completo" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label for="apellidos" class="block text-sm font-medium text-gray-700 mb-1">Apellidos Completos:</label>
+        <input type="text" id="apellidos" placeholder="Ingrese sus apellidos" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico:</label>
+        <input type="email" id="email" placeholder="Ingrese su correo electrónico" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+    </div>
+  </div>
+
+  <!-- Instrucciones -->
+  <div class="bg-yellow-50 p-5 rounded-lg border-l-4 border-yellow-400 mb-6">
+    <h3 class="text-lg font-semibold text-gray-800 mb-2">Instrucciones Generales</h3>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>Completa los <strong>espacios en blanco</strong> en cada fragmento de código Python.</li>
+      <li>Los espacios están marcados con <span class="code-placeholder">[...]</span>.</li>
+      <li>Haz clic en <strong>"Verificar Respuesta"</strong> en cada pregunta para obtener retroalimentación.</li>
+      <li>Cuando completes todas las preguntas, haz clic en <strong>"Calcular Nota Final"</strong>.</li>
+      <li>El resultado de tu evaluación se enviará automáticamente por correo electrónico.</li>
+    </ul>
+  </div>
+
+  <!-- Barra de progreso -->
+  <div class="w-full bg-gray-200 rounded-full h-6 mb-8">
+    <div id="progress-bar" class="bg-green-500 h-6 rounded-full text-center text-white text-sm leading-6" style="width: 0%">0%</div>
+  </div>
+
+  <h2 class="text-xl font-semibold text-gray-800 mb-6">Sección de Preguntas (Total: 50 Puntos - 30 Preguntas)</h2>
+
+  <!-- Contenedor de Preguntas -->
+  <div id="questions-container" class="space-y-8">
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN A: Fundamentos de Python -->
+    <!-- ================================================================== -->
+    <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Sección A — Fundamentos de Python: <code>print()</code>, <code>input()</code>, <code>f-strings</code>, <code>int()</code>, <code>float()</code>, <code>len()</code> (8 puntos)</h3>
+
+    <!-- Pregunta 1 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q1">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">1. Valor de \(\pi\) con f-string</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete el código para mostrar el valor de \(\pi\) con 4 decimales usando una f-string.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa el prefijo de f-string y el especificador de formato para 4 decimales.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+pi = math.pi
+print(<span class="code-placeholder" id="q1-part1" contenteditable="true">[...]</span>"El valor de pi es: {pi<span class="code-placeholder" id="q1-part2" contenteditable="true">[...]</span>}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>El valor de pi es: 3.1416</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(1)">Verificar Respuesta</button>
+      <div id="q1-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 2 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q2">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">2. Circunferencia de un Círculo con input</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete el código que solicita el radio y calcula la circunferencia \(C = 2\pi r\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Convierte la entrada a decimal, usa <code>input()</code> y la constante de <code>math</code>.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+radio = <span class="code-placeholder" id="q2-part1" contenteditable="true">[...]</span>(<span class="code-placeholder" id="q2-part2" contenteditable="true">[...]</span>("Ingrese el radio: "))
+circunferencia = 2 * <span class="code-placeholder" id="q2-part3" contenteditable="true">[...]</span> * radio
+print(f"La circunferencia es: {circunferencia:.2f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(2)">Verificar Respuesta</button>
+      <div id="q2-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 3 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q3">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">3. Número de Euler \(e\) y Longitud de Texto</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete el código que muestra el número de Euler \(e\) y la longitud de su representación en texto.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa la constante de <code>math</code> para \(e\) y la función para contar caracteres.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+euler = math.<span class="code-placeholder" id="q3-part1" contenteditable="true">[...]</span>
+texto_euler = str(euler)
+print(f"e = {euler}")
+print(f"Cantidad de caracteres: {<span class="code-placeholder" id="q3-part2" contenteditable="true">[...]</span>(texto_euler)}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(3)">Verificar Respuesta</button>
+      <div id="q3-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 4 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q4">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">4. Conversión de Grados a Radianes</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete el código que convierte un ángulo en grados a radianes.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: \(\displaystyle \text{rad} = \text{grados} \times \frac{\pi}{180}\)</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+grados = float(input("Ingrese el ángulo en grados: "))
+radianes = grados * <span class="code-placeholder" id="q4-part1" contenteditable="true">[...]</span> / <span class="code-placeholder" id="q4-part2" contenteditable="true">[...]</span>
+print(f"{grados}° = {radianes:.4f} radianes")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(4)">Verificar Respuesta</button>
+      <div id="q4-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 5 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q5">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">5. Conversión de Texto a Enteros y Suma</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete el código para convertir las entradas de texto a enteros, sumarlos y mostrar el resultado.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa la función de conversión a entero y el prefijo de f-string.</p>
+      </div>
+      <div class="code-container">
+<pre>a = input("Primer número: ")
+b = input("Segundo número: ")
+suma = <span class="code-placeholder" id="q5-part1" contenteditable="true">[...]</span>(a) + <span class="code-placeholder" id="q5-part2" contenteditable="true">[...]</span>(b)
+print(<span class="code-placeholder" id="q5-part3" contenteditable="true">[...]</span>"La suma de {a} + {b} = {<span class="code-placeholder" id="q5-part4" contenteditable="true">[...]</span>}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(5)">Verificar Respuesta</button>
+      <div id="q5-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN B: Funciones Polinómicas con π y e -->
+    <!-- ================================================================== -->
+    <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Sección B — Funciones Polinómicas con \(\pi\) y \(e\) (10 puntos)</h3>
+
+    <!-- Pregunta 6 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q6">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">6. Polinomio \(f(x) = \pi x^{2} + e\,x - 1\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(f(x) = \pi x^{2} + e\,x - 1\) usando constantes de <code>math</code>.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa <code>math.pi</code> y <code>math.e</code>.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def f(x):
+    return <span class="code-placeholder" id="q6-part1" contenteditable="true">[...]</span> * x**2 + <span class="code-placeholder" id="q6-part2" contenteditable="true">[...]</span> * x - 1
+
+print(f"f(1) = {f(1):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>f(1) = 4.8599</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(6)">Verificar Respuesta</button>
+      <div id="q6-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 7 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q7">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">7. Función \(g(x,y) = \pi(x^{2} + y^{2})\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función de dos variables \(g(x,y) = \pi(x^{2} + y^{2})\) (área de un anillo).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Define los parámetros, usa <code>return</code> y completa la expresión.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def g(<span class="code-placeholder" id="q7-part1" contenteditable="true">[...]</span>, <span class="code-placeholder" id="q7-part2" contenteditable="true">[...]</span>):
+    <span class="code-placeholder" id="q7-part3" contenteditable="true">[...]</span> math.pi * (x**2 + <span class="code-placeholder" id="q7-part4" contenteditable="true">[...]</span>)
+
+print(f"g(3,4) = {g(3,4):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>g(3,4) = 78.5398</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(7)">Verificar Respuesta</button>
+      <div id="q7-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 8 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q8">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">8. Polinomio \(h(x) = 2\pi x^{3} - e\,x^{2} + 5\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa el polinomio \(h(x) = 2\pi x^{3} - e\,x^{2} + 5\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Completa la constante de <code>math</code> y los exponentes.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def h(x):
+    return 2 * <span class="code-placeholder" id="q8-part1" contenteditable="true">[...]</span> * x**<span class="code-placeholder" id="q8-part2" contenteditable="true">[...]</span> - math.e * x**<span class="code-placeholder" id="q8-part3" contenteditable="true">[...]</span> + 5
+
+print(f"h(0) = {h(0):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>h(0) = 5.0000</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(8)">Verificar Respuesta</button>
+      <div id="q8-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 9 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q9">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">9. Volumen de una Esfera \(\displaystyle V = \frac{4}{3}\pi r^{3}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que calcula el volumen de una esfera.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: \(\displaystyle V = \frac{4}{3} \times \pi \times r^{3}\). Define el parámetro y los valores numéricos.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def volumen_esfera(<span class="code-placeholder" id="q9-part1" contenteditable="true">[...]</span>):
+    return (<span class="code-placeholder" id="q9-part2" contenteditable="true">[...]</span> / 3) * math.pi * r ** <span class="code-placeholder" id="q9-part3" contenteditable="true">[...]</span>
+
+print(f"V(5) = {volumen_esfera(5):.2f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(9)">Verificar Respuesta</button>
+      <div id="q9-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 10 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q10">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">10. Superficie de una Esfera \(S = 4\pi r^{2}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que calcula la superficie de una esfera y solicita el radio al usuario.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: \(S = 4 \times \pi \times r^{2}\). Convierte el <code>input</code> a <code>float</code>.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def superficie_esfera(r):
+    return <span class="code-placeholder" id="q10-part1" contenteditable="true">[...]</span> * math.pi * r ** <span class="code-placeholder" id="q10-part2" contenteditable="true">[...]</span>
+
+radio = <span class="code-placeholder" id="q10-part3" contenteditable="true">[...]</span>(input("Radio de la esfera: "))
+resultado = superficie_esfera(<span class="code-placeholder" id="q10-part4" contenteditable="true">[...]</span>)
+print(f"Superficie = {resultado:.4f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(10)">Verificar Respuesta</button>
+      <div id="q10-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN C: Funciones Racionales -->
+    <!-- ================================================================== -->
+    <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Sección C — Funciones Racionales con \(\pi\) y \(e\) (8 puntos)</h3>
+
+    <!-- Pregunta 11 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q11">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">11. \(\displaystyle f(x) = \frac{\pi}{x^{2}+1}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(\displaystyle f(x) = \frac{\pi}{x^{2}+1}\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa la constante \(\pi\) de <code>math</code> y el exponente.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def f(x):
+    return <span class="code-placeholder" id="q11-part1" contenteditable="true">[...]</span> / (x**<span class="code-placeholder" id="q11-part2" contenteditable="true">[...]</span> + 1)
+
+print(f"f(0) = {f(0):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>f(0) = 3.1416</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(11)">Verificar Respuesta</button>
+      <div id="q11-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 12 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q12">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">12. \(\displaystyle g(x) = \frac{x^{2} - \pi}{x + e}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(\displaystyle g(x) = \frac{x^{2} - \pi}{x + e}\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Separa numerador y denominador, luego divide.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def g(x):
+    numerador = x**2 - <span class="code-placeholder" id="q12-part1" contenteditable="true">[...]</span>
+    denominador = x + <span class="code-placeholder" id="q12-part2" contenteditable="true">[...]</span>
+    return <span class="code-placeholder" id="q12-part3" contenteditable="true">[...]</span> / <span class="code-placeholder" id="q12-part4" contenteditable="true">[...]</span>
+
+print(f"g(2) = {g(2):.4f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(12)">Verificar Respuesta</button>
+      <div id="q12-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 13 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q13">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">13. \(\displaystyle h(x) = \frac{e \cdot x}{x^{2} + \pi}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(\displaystyle h(x) = \frac{e \cdot x}{x^{2} + \pi}\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa las constantes de <code>math</code> para \(e\) y \(\pi\).</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def h(x):
+    return math.<span class="code-placeholder" id="q13-part1" contenteditable="true">[...]</span> * <span class="code-placeholder" id="q13-part2" contenteditable="true">[...]</span> / (x**2 + math.<span class="code-placeholder" id="q13-part3" contenteditable="true">[...]</span>)
+
+print(f"h(1) = {h(1):.4f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(13)">Verificar Respuesta</button>
+      <div id="q13-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 14 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q14">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">14. \(\displaystyle r(x) = \frac{1}{x} + \frac{1}{x^{2}} + \frac{1}{x^{3}}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(\displaystyle r(x) = \frac{1}{x} + \frac{1}{x^{2}} + \frac{1}{x^{3}}\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa la variable \(x\) con los exponentes adecuados en cada denominador.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def r(x):
+    return 1/<span class="code-placeholder" id="q14-part1" contenteditable="true">[...]</span> + 1/<span class="code-placeholder" id="q14-part2" contenteditable="true">[...]</span> + 1/<span class="code-placeholder" id="q14-part3" contenteditable="true">[...]</span>
+
+print(f"r(2) = {r(2):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>r(2) = 0.8750</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(14)">Verificar Respuesta</button>
+      <div id="q14-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 15 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q15">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">15. \(\displaystyle t(x) = \frac{\pi x + e}{2x - 1}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(\displaystyle t(x) = \frac{\pi x + e}{2x - 1}\) y muestre \(t(3)\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Define el parámetro, el divisor y la llamada a la función.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def t(<span class="code-placeholder" id="q15-part1" contenteditable="true">[...]</span>):
+    return (math.pi * x + math.e) / (<span class="code-placeholder" id="q15-part2" contenteditable="true">[...]</span> * x - 1)
+
+print(f"t(3) = {<span class="code-placeholder" id="q15-part3" contenteditable="true">[...]</span>:.4f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(15)">Verificar Respuesta</button>
+      <div id="q15-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN D: Funciones Exponenciales -->
+    <!-- ================================================================== -->
+    <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Sección D — Funciones Exponenciales (8 puntos)</h3>
+
+    <!-- Pregunta 16 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q16">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">16. \(f(x) = e^{x}\) con <code>math.exp</code></h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(f(x) = e^{x}\) usando <code>math.exp</code>.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa la función exponencial del módulo <code>math</code>.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def f(x):
+    return math.<span class="code-placeholder" id="q16-part1" contenteditable="true">[...]</span>(<span class="code-placeholder" id="q16-part2" contenteditable="true">[...]</span>)
+
+print(f"f(0) = {f(0)}")
+print(f"f(1) = {f(1):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>f(0) = 1.0</code> y <code>f(1) = 2.7183</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(16)">Verificar Respuesta</button>
+      <div id="q16-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 17 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q17">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">17. \(g(x) = e^{-x^{2}}\) (Campana de Gauss)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(g(x) = e^{-x^{2}}\) (campana de Gauss simplificada).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: El argumento de <code>exp</code> debe ser el negativo de \(x\) al cuadrado.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def g(x):
+    return math.exp(<span class="code-placeholder" id="q17-part1" contenteditable="true">[...]</span>)
+
+print(f"g(0) = {g(0):.4f}")
+print(f"g(1) = {g(1):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>g(0) = 1.0000</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(17)">Verificar Respuesta</button>
+      <div id="q17-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 18 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q18">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">18. Crecimiento Exponencial \(P(t) = P_{0} \cdot e^{kt}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que modela crecimiento exponencial \(P(t) = P_{0} \cdot e^{kt}\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa los parámetros de la función dentro de <code>math.exp</code>.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def crecimiento(P0, k, t):
+    return <span class="code-placeholder" id="q18-part1" contenteditable="true">[...]</span> * math.exp(<span class="code-placeholder" id="q18-part2" contenteditable="true">[...]</span> * <span class="code-placeholder" id="q18-part3" contenteditable="true">[...]</span>)
+
+<span class="code-comment"># Población inicial 1000, tasa 0.05, tiempo 10</span>
+print(f"P(10) = {crecimiento(1000, 0.05, 10):.2f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(18)">Verificar Respuesta</button>
+      <div id="q18-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 19 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q19">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">19. \(f(x) = \pi \cdot e^{2x}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(f(x) = \pi \cdot e^{2x}\) y solicita \(x\) al usuario.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa <code>math.exp</code> con el argumento adecuado y solicita el valor con <code>input</code>.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def f(x):
+    return math.pi * math.<span class="code-placeholder" id="q19-part1" contenteditable="true">[...]</span>(2 * <span class="code-placeholder" id="q19-part2" contenteditable="true">[...]</span>)
+
+valor = float(<span class="code-placeholder" id="q19-part3" contenteditable="true">[...]</span>("Ingrese x: "))
+print(f"f({valor}) = {f(valor):.4f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(19)">Verificar Respuesta</button>
+      <div id="q19-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 20 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q20">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">20. Decaimiento Exponencial \(N(t) = N_{0} \cdot e^{-\lambda t}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función de decaimiento exponencial \(N(t) = N_{0} \cdot e^{-\lambda t}\) y muestre \(N(5)\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Define los parámetros y el signo negativo del exponente.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def decaimiento(<span class="code-placeholder" id="q20-part1" contenteditable="true">[...]</span>, lam, <span class="code-placeholder" id="q20-part2" contenteditable="true">[...]</span>):
+    return N0 * math.exp(<span class="code-placeholder" id="q20-part3" contenteditable="true">[...]</span>lam * t)
+
+print(f"N(5) = {decaimiento(500, 0.1, 5):.2f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>N(5) = 303.27</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(20)">Verificar Respuesta</button>
+      <div id="q20-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN E: Funciones Logarítmicas -->
+    <!-- ================================================================== -->
+    <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Sección E — Funciones Logarítmicas (8 puntos)</h3>
+
+    <!-- Pregunta 21 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q21">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">21. \(f(x) = \ln(x)\) (Logaritmo Natural)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(f(x) = \ln(x)\) usando <code>math.log</code>.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: <code>math.log</code> calcula el logaritmo natural.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def f(x):
+    return math.<span class="code-placeholder" id="q21-part1" contenteditable="true">[...]</span>(<span class="code-placeholder" id="q21-part2" contenteditable="true">[...]</span>)
+
+print(f"f(1) = {f(1)}")
+print(f"f(e) = {f(math.e):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>f(1) = 0.0</code> y <code>f(e) = 1.0000</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(21)">Verificar Respuesta</button>
+      <div id="q21-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 22 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q22">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">22. \(g(x) = \log_{10}(x)\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(g(x) = \log_{10}(x)\) (logaritmo en base 10).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa la función específica de <code>math</code> para logaritmo base 10.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def g(x):
+    return math.<span class="code-placeholder" id="q22-part1" contenteditable="true">[...]</span>(x)
+
+print(f"g(100) = {g(100)}")
+print(f"g(1000) = {g(1000)}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>g(100) = 2.0</code> y <code>g(1000) = 3.0</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(22)">Verificar Respuesta</button>
+      <div id="q22-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 23 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q23">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">23. \(h(x) = \ln(x^{2} + 1)\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(h(x) = \ln(x^{2} + 1)\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: El argumento de <code>log</code> es \(x\) al cuadrado más un valor constante.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def h(x):
+    return math.log(<span class="code-placeholder" id="q23-part1" contenteditable="true">[...]</span>**2 + <span class="code-placeholder" id="q23-part2" contenteditable="true">[...]</span>)
+
+print(f"h(0) = {h(0):.4f}")
+print(f"h(1) = {h(1):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>h(0) = 0.0000</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(23)">Verificar Respuesta</button>
+      <div id="q23-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 24 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q24">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">24. \(f(x) = \log_{2}(x)\) con <code>math.log(x, base)</code></h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(f(x) = \log_{2}(x)\) usando <code>math.log(x, base)</code>.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: <code>math.log(x, base)</code> calcula el logaritmo de \(x\) en la base indicada.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def f(x):
+    return math.log(<span class="code-placeholder" id="q24-part1" contenteditable="true">[...]</span>, <span class="code-placeholder" id="q24-part2" contenteditable="true">[...]</span>)
+
+print(f"f(8) = {f(8)}")
+print(f"f(32) = {f(32)}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>f(8) = 3.0</code> y <code>f(32) = 5.0</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(24)">Verificar Respuesta</button>
+      <div id="q24-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 25 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q25">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">25. \(f(x) = \ln(x) + \log_{10}(x)\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(f(x) = \ln(x) + \log_{10}(x)\) y solicita \(x\) al usuario.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa las funciones de <code>math</code> para logaritmo natural y base 10.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def f(x):
+    return math.<span class="code-placeholder" id="q25-part1" contenteditable="true">[...]</span>(x) + math.<span class="code-placeholder" id="q25-part2" contenteditable="true">[...]</span>(x)
+
+valor = <span class="code-placeholder" id="q25-part3" contenteditable="true">[...]</span>(input("Ingrese x (positivo): "))
+print(f"f({valor}) = {f(valor):.4f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(25)">Verificar Respuesta</button>
+      <div id="q25-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN F: Funciones Mixtas -->
+    <!-- ================================================================== -->
+    <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Sección F — Funciones Mixtas: Integración de conceptos (8 puntos)</h3>
+
+    <!-- Pregunta 26 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q26">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">26. \(\displaystyle f(x) = \frac{e^{x}}{x^{2}+\pi}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(\displaystyle f(x) = \frac{e^{x}}{x^{2}+\pi}\) (exponencial sobre polinomio).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa <code>math.exp</code> para el numerador y <code>math.pi</code> en el denominador.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def f(x):
+    return math.<span class="code-placeholder" id="q26-part1" contenteditable="true">[...]</span>(x) / (x**<span class="code-placeholder" id="q26-part2" contenteditable="true">[...]</span> + math.<span class="code-placeholder" id="q26-part3" contenteditable="true">[...]</span>)
+
+print(f"f(0) = {f(0):.4f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>f(0) = 0.3183</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(26)">Verificar Respuesta</button>
+      <div id="q26-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 27 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q27">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">27. \(\displaystyle g(x) = \sqrt{\ln(x) + \pi}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa \(\displaystyle g(x) = \sqrt{\ln(x) + \pi}\) usando <code>math.sqrt</code> y <code>math.log</code>.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Combina raíz cuadrada, logaritmo natural y \(\pi\).</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def g(x):
+    return math.<span class="code-placeholder" id="q27-part1" contenteditable="true">[...]</span>(math.<span class="code-placeholder" id="q27-part2" contenteditable="true">[...]</span>(x) + math.<span class="code-placeholder" id="q27-part3" contenteditable="true">[...]</span>)
+
+print(f"g(1) = {g(1):.4f}")
+print(f"g(math.e) = {g(math.e):.4f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(27)">Verificar Respuesta</button>
+      <div id="q27-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 28 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q28">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">28. Interés Compuesto Continuo \(A = P \cdot e^{rt}\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que calcula el interés compuesto continuo \(A = P \cdot e^{rt}\) y solicite datos al usuario.</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa los parámetros de la función y convierte el <code>input</code> a <code>float</code>.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def interes_continuo(P, r, t):
+    return <span class="code-placeholder" id="q28-part1" contenteditable="true">[...]</span> * math.exp(<span class="code-placeholder" id="q28-part2" contenteditable="true">[...]</span> * <span class="code-placeholder" id="q28-part3" contenteditable="true">[...]</span>)
+
+capital = <span class="code-placeholder" id="q28-part4" contenteditable="true">[...]</span>(input("Capital inicial: "))
+tasa = float(input("Tasa anual (decimal): "))
+tiempo = float(input("Tiempo (años): "))
+A = interes_continuo(capital, tasa, tiempo)
+print(f"Monto final: ${A:.2f}")</pre>
+      </div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(28)">Verificar Respuesta</button>
+      <div id="q28-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 29 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q29">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">29. Decibelios \(\displaystyle dB = 10 \cdot \log_{10}\!\left(\frac{P}{P_{0}}\right)\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que calcula la magnitud en decibelios \(\displaystyle dB = 10 \cdot \log_{10}\!\left(\frac{P}{P_{0}}\right)\).</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa la función de logaritmo base 10 y el parámetro de referencia.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def decibelios(P, P0):
+    return 10 * math.<span class="code-placeholder" id="q29-part1" contenteditable="true">[...]</span>(P / <span class="code-placeholder" id="q29-part2" contenteditable="true">[...]</span>)
+
+print(f"dB = {decibelios(100, 1):.2f}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>dB = 20.00</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(29)">Verificar Respuesta</button>
+      <div id="q29-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+    <!-- Pregunta 30 -->
+    <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q30">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-semibold text-gray-800">30. Entropía de Shannon \(H(p)\)</h4>
+        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-md mb-3">
+        <p>Complete la función que evalúa la entropía de Shannon:</p>
+        <p class="text-center my-2">\[H(p) = -\left[p \cdot \log_{2}(p) + (1-p) \cdot \log_{2}(1-p)\right]\]</p>
+        <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa <code>math.log(x, 2)</code> para logaritmo en base 2. Completa los argumentos.</p>
+      </div>
+      <div class="code-container">
+<pre>import math
+
+def shannon(p):
+    term1 = p * math.log(<span class="code-placeholder" id="q30-part1" contenteditable="true">[...]</span>, 2)
+    term2 = (1 - p) * math.log(1 - p, <span class="code-placeholder" id="q30-part2" contenteditable="true">[...]</span>)
+    return -(term1 + term2)
+
+print(f"H(0.5) = {shannon(0.5)}")</pre>
+      </div>
+      <div class="bg-gray-100 p-2 rounded text-sm text-gray-600 mb-2">Salida esperada: <code>H(0.5) = 1.0</code></div>
+      <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(30)">Verificar Respuesta</button>
+      <div id="q30-feedback" class="mt-2 p-3 rounded-md"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Cita de cierre -->
+<div class="text-center mt-6 mb-4 text-gray-500 text-sm italic">
+  <p><em>"Las matemáticas son el alfabeto con el que Dios ha escrito el universo."</em> — Galileo Galilei</p>
+  <p><em>"La lectura es a la mente lo que el ejercicio es al cuerpo."</em> — Joseph Addison</p>
+  <p class="mt-2 text-xs">Evaluación integral generada para uso educativo — Fundamentos de Python, \(\pi\) y \(e\).</p>
+</div>
+
+<div class="text-center mt-10">
+  <button id="calculate-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg text-lg" onclick="calculateFinalGrade()">Calcular Nota Final</button>
+</div>
+
+<div id="results" class="results mt-8 bg-green-50 p-6 rounded-lg border-l-4 border-green-500">
+  <h2 class="text-xl font-semibold text-green-800 mb-4">Resultados de la Evaluación</h2>
+  <div id="results-details" class="space-y-2"></div>
+  <div id="email-notification" class="mt-4 text-center"></div>
+  <div id="score-display" class="mt-6 text-2xl font-bold text-center p-4 bg-green-600 text-white rounded-lg"></div>
+</div>
+</div>
+
+<script src="js/questions.js"></script>
+<script src="js/scripts.js"></script>
+</body>
+</html>

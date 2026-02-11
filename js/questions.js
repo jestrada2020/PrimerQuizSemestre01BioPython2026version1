@@ -1,0 +1,41 @@
+const correctAnswers = {
+  q1: ["f", ":.4f"],
+  q2: ["float", "input", "math.pi"],
+  q3: ["e", "len"],
+  q4: ["math.pi", "180"],
+  q5: ["int", "int", "f", "suma"],
+  q6: ["math.pi", "math.e"],
+  q7: ["x", "y", "return", "y**2"],
+  q8: ["math.pi", "3", "2"],
+  q9: ["r", "4", "3"],
+  q10: ["4", "2", "float", "radio"],
+  q11: ["math.pi", "2"],
+  q12: ["math.pi", "math.e", "numerador", "denominador"],
+  q13: ["e", "x", "pi"],
+  q14: ["x", "x**2", "x**3"],
+  q15: ["x", "2", "t(3)"],
+  q16: ["exp", "x"],
+  q17: ["-x**2"],
+  q18: ["P0", "k", "t"],
+  q19: ["exp", "x", "input"],
+  q20: ["N0", "t", "-"],
+  q21: ["log", "x"],
+  q22: ["log10"],
+  q23: ["x", "1"],
+  q24: ["x", "2"],
+  q25: ["log", "log10", "float"],
+  q26: ["exp", "2", "pi"],
+  q27: ["sqrt", "log", "pi"],
+  q28: ["P", "r", "t", "float"],
+  q29: ["log10", "P0"],
+  q30: ["p", "2"]
+};
+
+const pointValues = {
+  q1: 1, q2: 2, q3: 1, q4: 2, q5: 2,
+  q6: 2, q7: 2, q8: 2, q9: 2, q10: 2,
+  q11: 1, q12: 2, q13: 1, q14: 2, q15: 2,
+  q16: 1, q17: 1, q18: 2, q19: 2, q20: 2,
+  q21: 1, q22: 1, q23: 2, q24: 2, q25: 2,
+  q26: 2, q27: 2, q28: 2, q29: 1, q30: 1
+};
